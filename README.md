@@ -96,7 +96,35 @@ The complete console output is saved in `results/mvn-test-B.txt`.
 
 ## Bounded invariant checker
 
-To be completed in phase C.
+`ExplorerTest` exhaustively evaluates each event sequence at depths 0 through
+5 for initial counts `[0, 1, 3]`, using the alphabet
+`[insertCoin, ejectCoin, turnCrank, refill(2)]`. It checks I1, I2, and I3 after
+each sequence, including the empty sequence. Iterative deepening processes
+every sequence at a shorter depth before considering a longer sequence. It
+continues checking all sequences after finding a violation, retaining the
+first counterexample at the minimum failing depth.
+
+The checker examined **4095 executions**, including the three empty paths. It
+found **196 violating executions** with **196 invariant failures**. The
+shortest counterexample has length 2:
+
+1. Start with one gumball: `IDLE`, `hasCoin == false`.
+2. `insertCoin` enters `READY` and sets `hasCoin == true`.
+3. `turnCrank` dispenses the last gumball and sets the state to `SOLD_OUT`,
+   but the starter implementation leaves `hasCoin == true`.
+
+The final state has `gumballs == 0`, so I1 and I2 hold, but I3 fails because
+the machine is no longer `READY` while `hasCoin` remains true. The full phase C
+Maven output, including the checker report, is saved in
+`results/checker-bug.txt`.
+
+This is bounded evidence, not a proof over all possible executions. The
+checker explores only the three selected initial counts, the four-event
+alphabet with a fixed `refill(2)`, and sequences no longer than five events.
+It does not cover arbitrary refill amounts, integer overflow, concurrency, or
+behaviors that require longer sequences. Since every shorter prefix is also
+explored as its own sequence, the reported shortest counterexample is minimal
+within this chosen alphabet and bound.
 
 ## Regression and repair
 
