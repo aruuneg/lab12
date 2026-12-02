@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class ExplorerTest {
     private static final int[] INITIAL_COUNTS = {0, 1, 3};
@@ -47,11 +46,14 @@ class ExplorerTest {
         System.out.println("Violating executions: " + violatingExecutions);
         System.out.println("Invariant failures: " + invariantFailures);
         assertEquals(4095, executions, "all bounded event sequences must be explored");
-        assertNotNull(shortestCounterexample, "the starter defect should have a bounded counterexample");
-        System.out.println("Shortest counterexample: initialGumballs="
-                + shortestCounterexample.initialCount()
-                + "; events=" + labels(shortestCounterexample.events())
-                + "; failed=" + shortestCounterexample.failedInvariants());
+        if (shortestCounterexample == null) {
+            System.out.println("Shortest counterexample: none");
+        } else {
+            System.out.println("Shortest counterexample: initialGumballs="
+                    + shortestCounterexample.initialCount()
+                    + "; events=" + labels(shortestCounterexample.events())
+                    + "; failed=" + shortestCounterexample.failedInvariants());
+        }
     }
 
     private static List<List<Event>> sequencesOfDepth(int depth, List<Event> prefix) {

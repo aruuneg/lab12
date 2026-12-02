@@ -137,8 +137,27 @@ true. Its full output is saved in `results/mvn-test-regression-red.txt`.
 
 ### D2: repair
 
-The repair and final green run will be recorded in phase D2.
+The last-gumball branch now clears `hasCoin` before entering `SOLD_OUT`, fixing
+the I3 violation without changing other transitions. The repaired checker
+again explored **4095 executions** and reported **0 violating executions and
+0 invariant failures**; its output is in `results/checker-clean.txt`. The final
+full Maven run passed **17 tests, 0 failures, 0 errors, 0 skipped**, with
+output saved in `results/mvn-test-final.txt`.
 
 ## Conclusion
 
-To be completed after all validation results have been recorded.
+Model-based transition tests define concrete event, guard, and state changes,
+so each individual behavior is readable and independently reproducible.
+Transition coverage establishes that the listed cases ran, but it does not
+establish that invariants hold across every reachable state or event sequence.
+Invariant checking instead evaluates general properties such as I1-I3 over
+many generated executions, which exposed the stale coin flag missed by the
+transition tests. This checker explored every sequence only within its
+specified initial counts, event alphabet, and depth bound, so a clean result
+is evidence for that bounded space rather than an unbounded proof. TLA+ offers
+a formal specification language for describing state variables, actions, and
+invariants, with tools that can explore the resulting state space and produce
+counterexamples. The Java explorer here is a small explicit-state checker, not
+a TLA+ specification or proof. Transition tests, invariant checking, and
+formal specification therefore complement one another: they provide examples,
+systematic bounded property checks, and a more explicit mathematical model.
