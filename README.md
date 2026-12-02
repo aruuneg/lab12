@@ -128,7 +128,16 @@ within this chosen alphabet and bound.
 
 ## Regression and repair
 
-To be completed in phases D1 and D2.
+### D1: regression test
+
+`GumballMachineRegressionTest.dispensingLastGumballClearsHeldCoin` reproduces
+the shortest counterexample directly. The focused run is intentionally red:
+**1 test, 1 failure**, because the last-gumball transition leaves `hasCoin`
+true. Its full output is saved in `results/mvn-test-regression-red.txt`.
+
+### D2: repair
+
+The repair and final green run will be recorded in phase D2.
 
 ## Conclusion
 
