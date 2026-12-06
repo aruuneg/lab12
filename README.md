@@ -53,24 +53,24 @@ stateDiagram-v2
     [*] --> SOLD_OUT: initialGumballs == 0
     [*] --> IDLE: initialGumballs > 0
 
-    IDLE --> READY: insertCoin / accept coin, hasCoin = true
-    IDLE --> IDLE: ejectCoin / ignored, no effect
-    IDLE --> IDLE: turnCrank / ignored, no effect
+    IDLE --> READY: insertCoin / зоос хүлээн авах, hasCoin = true
+    IDLE --> IDLE: ejectCoin / үл тоомсорлох, өөрчлөлтгүй
+    IDLE --> IDLE: turnCrank / үл тоомсорлох, өөрчлөлтгүй
     IDLE --> IDLE: refill(n > 0) / gumballs += n
-    IDLE --> IDLE: refill(n <= 0) / ignored, no effect
+    IDLE --> IDLE: refill(n <= 0) / үл тоомсорлох, өөрчлөлтгүй
 
-    READY --> READY: insertCoin / return extra coin, no state change
-    READY --> IDLE: ejectCoin / return held coin, hasCoin = false
-    READY --> IDLE: turnCrank [gumballs > 1] / dispense, decrement, clear coin
-    READY --> SOLD_OUT: turnCrank [gumballs == 1] / dispense, decrement to zero
+    READY --> READY: insertCoin / илүү зоос буцаах, төлөв өөрчлөхгүй
+    READY --> IDLE: ejectCoin / зоос буцаах, hasCoin = false
+    READY --> IDLE: turnCrank [gumballs > 1] / бохь гаргах, тоог бууруулах, зоосыг цэвэрлэх
+    READY --> SOLD_OUT: turnCrank [gumballs == 1] / бохь гаргах, тоог тэг болгох
     READY --> READY: refill(n > 0) / gumballs += n
-    READY --> READY: refill(n <= 0) / ignored, no effect
+    READY --> READY: refill(n <= 0) / үл тоомсорлох, өөрчлөлтгүй
 
-    SOLD_OUT --> SOLD_OUT: insertCoin / return coin, no state change
-    SOLD_OUT --> SOLD_OUT: ejectCoin / ignored, no effect
-    SOLD_OUT --> SOLD_OUT: turnCrank / ignored, no effect
+    SOLD_OUT --> SOLD_OUT: insertCoin / зоос буцаах, төлөв өөрчлөхгүй
+    SOLD_OUT --> SOLD_OUT: ejectCoin / үл тоомсорлох, өөрчлөлтгүй
+    SOLD_OUT --> SOLD_OUT: turnCrank / үл тоомсорлох, өөрчлөлтгүй
     SOLD_OUT --> IDLE: refill(n > 0) / gumballs += n
-    SOLD_OUT --> SOLD_OUT: refill(n <= 0) / ignored, no effect
+    SOLD_OUT --> SOLD_OUT: refill(n <= 0) / үл тоомсорлох, өөрчлөлтгүй
 ```
 
 Диаграммд төлөв тус бүрийн бүх шилжилт, үүнд үл тоомсорлох үйлдлүүд болон
