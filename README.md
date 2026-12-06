@@ -1,7 +1,33 @@
 # Lab 12: Gumball Machine FSM
 
+## Environment versions
+
+Output of `java -version`:
+
+```text
+openjdk version "17.0.21.0.2" 2026-10-22 LTS
+OpenJDK Runtime Environment Microsoft-15779939 (build 17.0.21.0.2+1-LTS)
+OpenJDK 64-Bit Server VM Microsoft-15779939 (build 17.0.21.0.2+1-LTS, mixed mode, sharing)
+```
+
+Output of `mvn -version`:
+
+```text
+Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)
+Maven home: C:\apache-maven-3.9.16
+Java version: 17.0.21.0.2, vendor: Microsoft, runtime: C:\Program Files\Microsoft\jdk-17.0.21.21-hotspot
+Default locale: en_US, platform encoding: Cp1252
+OS name: "windows 11", version: "10.0", arch: "amd64", family: "windows"
+```
+
 **Student:** Anar Batbold  
 **Student code:** B170910823
+
+## Correction history
+
+The original published Starter-to-D2 commits are preserved. Follow-up commits
+record the corrections and regenerated evidence made after instructor
+feedback; no earlier commits were rewritten.
 
 ## Model
 
@@ -48,16 +74,15 @@ stateDiagram-v2
 ```
 
 The diagram shows each state-specific edge, including ignored events and
-refill self-loops. The transition tests group the two positive-refill loops
-for `IDLE` and `READY` as one transition category and test the shared
-non-positive refill behavior in every state.
+refill self-loops. Each state-specific positive-refill transition has its own
+test method, as does each other transition category.
 
 ## Transition tests
 
-`GumballMachineTransitionTest` contains one isolated test for each of the 13
-transition categories in the model, plus a separate test for each constructor
-path. Each test creates its own machine and sets up only the precondition
-needed for that transition.
+`GumballMachineTransitionTest` contains one isolated test for each of the 14
+state-specific transition categories in the model, plus a separate test for
+each constructor path. Each test creates its own machine and sets up only the
+precondition needed for that transition.
 
 | # | Transition | Test method |
 |---:|---|---|
@@ -71,9 +96,10 @@ needed for that transition.
 | 8 | `SOLD_OUT + insertCoin -> SOLD_OUT` (coin returned) | `soldOutInsertCoinIsIgnored` |
 | 9 | `SOLD_OUT + ejectCoin -> SOLD_OUT` (ignored) | `soldOutEjectCoinIsIgnored` |
 | 10 | `SOLD_OUT + turnCrank -> SOLD_OUT` (ignored) | `soldOutTurnCrankIsIgnored` |
-| 11 | `IDLE/READY + refill(n > 0)` (state-preserving) | `positiveRefillPreservesIdleAndReadyStates` |
-| 12 | `SOLD_OUT + refill(n > 0) -> IDLE` | `positiveRefillMovesSoldOutToIdle` |
-| 13 | Any state `+ refill(n <= 0)` (ignored) | `nonPositiveRefillIsIgnoredInEveryState` |
+| 11 | `IDLE + refill(n > 0) -> IDLE` | `idlePositiveRefillAddsGumballsAndRemainsIdle` |
+| 12 | `READY + refill(n > 0) -> READY` | `readyPositiveRefillAddsGumballsAndRemainsReady` |
+| 13 | `SOLD_OUT + refill(n > 0) -> IDLE` | `positiveRefillMovesSoldOutToIdle` |
+| 14 | Any state `+ refill(n <= 0)` (ignored) | `nonPositiveRefillIsIgnoredInEveryState` |
 
 Two additional tests, `initialZeroGumballsStartsSoldOut` and
 `initialPositiveGumballsStartsIdle`, cover the two initial paths.
@@ -85,14 +111,9 @@ data values and interleavings are safe.
 
 ### Phase B run
 
-The full Maven test run passed: **15 tests, 0 failures, 0 errors, 0 skipped**.
+The focused transition-test run passed: **16 tests, 0 failures, 0 errors,
+0 skipped**.
 The complete console output is saved in `results/mvn-test-B.txt`.
-
-## Toolchain
-
-- Java: `openjdk version "17.0.21.0.2" 2026-10-22 LTS`
-- Runtime: OpenJDK Microsoft-15779939, 64-bit Server VM
-- Maven: `Apache Maven 3.9.16`
 
 ## Bounded invariant checker
 
@@ -104,9 +125,12 @@ every sequence at a shorter depth before considering a longer sequence. It
 continues checking all sequences after finding a violation, retaining the
 first counterexample at the minimum failing depth.
 
-The checker examined **4095 executions**, including the three empty paths. It
-found **196 violating executions** with **196 invariant failures**. The
-shortest counterexample has length 2:
+The checker asserts that the number of violating executions is zero, after
+printing the complete exploration summary and shortest counterexample. With
+the intentionally buggy Starter behavior, it examined **4095 executions**,
+including the three empty paths, found **196 violating executions** with
+**196 invariant failures**, and fails the JUnit test with `BUILD FAILURE`.
+The shortest counterexample has length 2:
 
 1. Start with one gumball: `IDLE`, `hasCoin == false`.
 2. `insertCoin` enters `READY` and sets `hasCoin == true`.

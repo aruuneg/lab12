@@ -143,19 +143,25 @@ class GumballMachineTransitionTest {
     }
 
     @Test
-    void positiveRefillPreservesIdleAndReadyStates() {
-        GumballMachine idleMachine = new GumballMachine(1);
-        GumballMachine readyMachine = new GumballMachine(1);
-        readyMachine.insertCoin();
+    void idlePositiveRefillAddsGumballsAndRemainsIdle() {
+        GumballMachine machine = new GumballMachine(1);
 
-        assertTrue(idleMachine.refill(2));
-        assertTrue(readyMachine.refill(2));
+        assertTrue(machine.refill(2));
 
-        assertEquals(GumballMachine.State.IDLE, idleMachine.getState());
-        assertEquals(3, idleMachine.getGumballs());
-        assertEquals(GumballMachine.State.READY, readyMachine.getState());
-        assertTrue(readyMachine.hasCoin());
-        assertEquals(3, readyMachine.getGumballs());
+        assertEquals(GumballMachine.State.IDLE, machine.getState());
+        assertEquals(3, machine.getGumballs());
+    }
+
+    @Test
+    void readyPositiveRefillAddsGumballsAndRemainsReady() {
+        GumballMachine machine = new GumballMachine(1);
+        machine.insertCoin();
+
+        assertTrue(machine.refill(2));
+
+        assertEquals(GumballMachine.State.READY, machine.getState());
+        assertTrue(machine.hasCoin());
+        assertEquals(3, machine.getGumballs());
     }
 
     @Test
