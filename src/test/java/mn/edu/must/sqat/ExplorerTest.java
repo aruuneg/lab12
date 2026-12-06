@@ -54,6 +54,7 @@ class ExplorerTest {
                     + "; events=" + labels(shortestCounterexample.events())
                     + "; failed=" + shortestCounterexample.failedInvariants());
         }
+        assertEquals(0, violatingExecutions, "all bounded executions must preserve the invariants");
     }
 
     private static List<List<Event>> sequencesOfDepth(int depth, List<Event> prefix) {
