@@ -165,7 +165,7 @@ The last-gumball branch now clears `hasCoin` before entering `SOLD_OUT`, fixing
 the I3 violation without changing other transitions. The repaired checker
 again explored **4095 executions** and reported **0 violating executions and
 0 invariant failures**; its output is in `results/checker-clean.txt`. The final
-full Maven run passed **17 tests, 0 failures, 0 errors, 0 skipped**, with
+full Maven run passed **18 tests, 0 failures, 0 errors, 0 skipped**, with
 output saved in `results/mvn-test-final.txt`.
 
 ## Conclusion
